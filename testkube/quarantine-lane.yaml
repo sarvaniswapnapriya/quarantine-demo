@@ -1,0 +1,13 @@
+apiVersion: testworkflows.testkube.io/v1
+kind: TestWorkflow
+metadata:
+  name: quarantine-lane
+  namespace: testkube
+spec:
+  steps:
+    - execute:
+        parallelism: 2
+        workflows:
+          - selector:
+              matchLabels:
+                lane: quarantine

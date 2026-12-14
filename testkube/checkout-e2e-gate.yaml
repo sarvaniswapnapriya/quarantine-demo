@@ -1,0 +1,25 @@
+apiVersion: testworkflows.testkube.io/v1
+kind: TestWorkflow
+metadata:
+  name: checkout-e2e-gate
+  namespace: testkube
+  labels:
+    lane: gate
+spec:
+  content:
+    git:
+      uri: https://github.com/YOUR-USERNAME/quarantine-demo
+  container:
+    image: mcr.microsoft.com/playwright:v1.52.0-noble
+    workingDir: /data/repo
+  steps:
+  - name: Install dependencies
+    shell: npm ci
+  - name: Run gate tests
+    shell: PLAYWRIGHT_JUNIT_OUTPUT_NAME=results.xml npx playwright test --grep-invert @quarantine
+  - name: Upload artifacts
+    condition: always
+    artifacts:
+      paths:
+      - playwright-report/**/*
+      - results.xml
